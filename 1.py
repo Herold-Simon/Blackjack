@@ -12,12 +12,14 @@ def karten_ziehen():
     return gezogene_karten
 
 aktion = ''
-gueltige_aktionen = {'1'}
-print('--Willkommen beim BlackJack!--\n1: Spielen')
+gueltige_aktionen = {'1', '2'}
+print('--Willkommen beim BlackJack!--\n1: Spielen, 2: Beieldigen')
 
-while aktion not in gueltige_aktionen:
+while True:
     aktion = input('Wähle eine Aktion: ')
     if aktion not in gueltige_aktionen:
         print('Gib einen gültigen Wert ein')
-
-karten_ziehen()
+    if aktion == '1':
+        karten_ziehen()
+    elif aktion == '2':
+        print('Arschloch')
