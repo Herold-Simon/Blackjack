@@ -30,13 +30,13 @@ def spielen():
         print(f'Deine Karten: {spieler_karten} (Wert: {spieler_wert})')
 
         if spieler_wert > 21:
-            print('Überkauft! Du hast verloren.')
+            print('Überkauft! Du hast verloren. Geld her!')
             return
         if spieler_wert == 21:
             print('21!')
             break
 
-        zug = input('1: Stand | 2: Ziehen -> ')
+        zug = input('1: Stand | 2: Ziehen: ')
         if zug == '2':
             spieler_karten.append(random.choice(karten_vorrat))
         elif zug == '1':
