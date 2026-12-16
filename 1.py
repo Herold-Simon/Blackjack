@@ -2,66 +2,66 @@ import random
 
 karten_vorrat = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'Bube', 'Dame', 'König', 'Ass']
 
-def karten_ziehen():
-    gezogene_karten = []
-    dealer_karten = []
-    while len(dealer_karten) < 2:
-        dealer_karte = random.choice(karten_vorrat)
-        if dealer_karte == 'Ass':
-            dealer_karten.remove('Ass')
-        dealer_karten.append(dealer_karte)
-    while len(gezogene_karten) < 2:
-        karte = random.choice(karten_vorrat)
-        gezogene_karten.append(karte)
 
-    print(f'Die Karten deines Dealers sind: {dealer_karten}.\nInsgesamter Wert: {wert_insgesamt(dealer_karten)}')
-    print(f'Deine Karten sind: {gezogene_karten}.\nInsgesamter wert: {wert_insgesamt(gezogene_karten)}')
-
-    nächster_zug = ''
-    gultige_inputs = {'1', '2'}
-    while nächster_zug not in gultige_inputs:
-        print('wähle eine Aktion\n 1: Stand | 2: Ziehen')
-        nächster_zug = input(str('Deine Aktion: '))
-        if nächster_zug not in gultige_inputs:
-            print('wähle eine gültige aktion')
-
-
-
-
-
-aktion = ''
-gueltige_aktionen = {'1', '2'}
-print('--Willkommen beim BlackJack!--\n1: Spielen, 2: Beieldigen')
-
-def wert_insgesamt(list):
-    wahl = ''
-    x = ''
-    Bildkarten = {'Bube', 'Dame', 'König'}
-    wertliste = []
-    for i in list:
-        if i in Bildkarten:
-            x = 10
-            wertliste.append(x)
-        elif i == 'Ass':
-            elf_oder_eins = {'11', '1'}
-            while wahl not in elf_oder_eins:
-                print('Entscheide, ob dein Ass 11 oder 1 wert ist.')
-                wahl = input(str('11/1: '))
-                if wahl not in elf_oder_eins:
-                    print('Gib einen gültigen Wert ein.')
-                if wahl in elf_oder_eins:
-                    wertliste.append(int(wahl))
-        elif i in {'2', '3', '4', '5', '6', '7', '8', '9', '10'}:
-            x = i
-            wertliste.append(int(x))
-    wert = sum(wertliste)
+def wert_insgesamt(karten):
+    bildkarten = {'Bube', 'Dame', 'König'}
+    wert = 0
+    for karte in karten:
+        if karte in bildkarten:
+            wert += 10
+        elif karte == 'Ass':
+            wahl = ''
+            while wahl not in {'11', '1'}:
+                wahl = input('Ass-Wert wählen (11/1): ')
+            wert += int(wahl)
+        else:
+            wert += int(karte)
     return wert
 
+
+def spielen():
+    spieler_karten = [random.choice(karten_vorrat), random.choice(karten_vorrat)]
+    dealer_karten = [random.choice(karten_vorrat), random.choice(karten_vorrat)]
+
+    print(f'Dealer hat: {dealer_karten[0]} und eine verdeckte Karte.')
+
+    while True:
+        spieler_wert = wert_insgesamt(spieler_karten)
+        print(f'Deine Karten: {spieler_karten} (Wert: {spieler_wert})')
+
+        if spieler_wert > 21:
+            print('Überkauft! Du hast verloren.')
+            return
+        if spieler_wert == 21:
+            print('21!')
+            break
+
+        zug = input('1: Stand | 2: Ziehen -> ')
+        if zug == '2':
+            spieler_karten.append(random.choice(karten_vorrat))
+        elif zug == '1':
+            break
+
+    dealer_wert = wert_insgesamt(dealer_karten)
+    while dealer_wert < 17:
+        dealer_karten.append(random.choice(karten_vorrat))
+        dealer_wert = wert_insgesamt(dealer_karten)
+
+    print(f'\nKarten des Dealers: {dealer_karten} (Wert: {dealer_wert})')
+
+    if dealer_wert > 21 or spieler_wert > dealer_wert:
+        print('Du hast gewonnen!')
+    elif spieler_wert < dealer_wert:
+        print('Der Dealer hat gewonnen!')
+    else:
+        print('Unentschieden!')
+
+
 while True:
-    aktion = input('Wähle eine Aktion: ')
-    if aktion not in gueltige_aktionen:
-        print('Gib einen gültigen Wert ein.')
+    aktion = input('\n1: Spielen | 2: Beleidigen | 3: Beenden -> ')
     if aktion == '1':
-        karten_ziehen()
+        spielen()
     elif aktion == '2':
         print('Arschloch')
+    elif aktion == '3':
+        break
